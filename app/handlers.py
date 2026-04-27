@@ -52,3 +52,23 @@ async def global_exception_handler(request: Request, exc: Exception):
             status_code=500,
             content={"error": "Internal Server Error", "detail": str(e)}
         )
+
+
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    await log_error(request, exc, 422)
+    errors = []
+    for error in exc.errors():
+        errors.append({
+            "field": ".".join(str(loc) for loc in error["loc"]),
+            "message": error["msg"],
+            "type": error["type"]
+        })
+    return JSONResponse(
+        status_code=422,
+        content=ErrorResponse(
+            status_code=422,
+            error_type="ValidationError",
+            message="Request validation failed",
+            details=errors
+        ).model_dump()
+    )
