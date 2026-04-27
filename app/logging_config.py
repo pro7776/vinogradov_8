@@ -48,6 +48,8 @@ async def get_request_body(request, max_bytes: int = 2048):
 
 def setup_logging():
     logger.remove()
+    logger.add(settings.log_file, rotation="10 MB", retention="7 days",
+               compression="gz", serialize=True, level="ERROR", enqueue=True)
     logger.add(sys.stdout, format="{time:YYYY-MM-DD HH:mm:ss.SSS} | {level: <8} | {message}",
                level=settings.log_level, colorize=True)
     logger.add(settings.log_file, rotation="1 day", retention="7 days",
