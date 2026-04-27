@@ -1,3 +1,4 @@
+from app.middleware import RequestIDMiddleware
 from app.handlers import validation_exception_handler
 from fastapi import FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
@@ -21,3 +22,4 @@ app.add_exception_handler(
     Exception, global_exception_handler)
 
 app.add_exception_handler(RequestValidationError, validation_exception_handler)
+app.add_middleware(RequestIDMiddleware)
